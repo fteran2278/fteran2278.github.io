@@ -110,6 +110,14 @@ input,select{font-family:inherit;font-size:14px}
 .bc{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;margin-top:14px}.bc>div{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13px;min-width:0}.bc i{display:block;width:100%;max-width:54px;border-radius:6px 6px 0 0;margin:5px 0 7px}.bc span{font-weight:600}.bc small{font-size:11px;color:#5b6876;white-space:nowrap}
 .tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
 @media(max-width:480px){.tres>div{padding:0 9px}.vl{font-size:25px}.lb2,.nt2{font-size:11px}.fin th,.fin td{padding:10px 8px}.fin{font-size:13px}.yr.hm{gap:4px}.hm em{padding:2px 6px;font-size:11px}.hm em small{display:none}.hm .st span{font-size:11px}.bc{gap:5px}.bc>div{font-size:12px}.bc small{font-size:10px;white-space:normal}}
+.chead{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:22px 24px;background:#0f6b62;color:#fff}.cpago{text-align:right;font-size:13px}.cpago>div{opacity:.85}.cpago b{display:block;font-size:38px;font-weight:700;letter-spacing:-.02em;line-height:1.1}.cbody{padding:22px 24px 24px}
+.ctabs{padding:6px 20px 0;border-bottom:1px solid #e9edf1}.ctot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 24px}.ctot b{font-size:20px}.cres{display:grid;grid-template-columns:1.25fr 1fr;gap:28px 40px}.cres>div{min-width:0}
+.cta{margin-top:20px;border-radius:12px;background:#f4f6f8;padding:6px 18px}.cta>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0}.cta span{color:#3c4856}.cta b{font-weight:600}.cta .s{border-top:1px solid #d5dbe2}.cta .f{border-top:1px solid #d5dbe2;font-size:17px}.cta .f span,.cta .f b{color:#0b5149;font-weight:700}
+.cbar{display:flex;align-items:flex-end;gap:14px;min-height:200px;margin-top:10px}.cbar button{flex:1 1 0;max-width:150px;min-width:0;border:0;background:none;padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;color:#5b6876}.cbar button:hover{background:#f6f8fa}.cbar i{width:100%;max-width:56px;border-radius:6px 6px 0 0;background:#a9d3cc;margin:6px 0}.cbar b{font-size:13px;color:#16212c}.cbar .on i{background:#0f6b62}.cbar .on span{color:#0f6b62;font-weight:700}
+.cdet td{text-align:right}.cdet td:first-child{text-align:left}.fin .cc{font-weight:700;color:#0b5149}
+@media(max-width:900px){.cres{grid-template-columns:1fr}}
+@media(max-width:640px){.chead{padding:18px 16px}.ctabs{padding:6px 12px 0}.cpago{flex:1 1 100%;text-align:left}.cbody{padding:18px 16px}.cbar{gap:6px;min-height:170px}.cbar b{font-size:11px}
+.cdet,.cdet tbody,.cdet tfoot{display:block}.cdet thead{display:none}.cdet tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;padding:14px 0;border-bottom:1px solid #e9edf1}.cdet td{display:block;padding:0!important;border:0!important;text-align:left}.cdet td:first-child{grid-column:1/3}.cdet td:nth-child(2){text-align:right!important}.cdet td:nth-child(2)::before{display:none!important}.cdet td:nth-child(3){grid-column:1/-1;color:#5b6876}.cdet td:nth-child(3)::before{display:none!important}.cdet td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:500;color:#5b6876}.cdet tfoot tr{border-top:2px solid #16212c;border-bottom:0;padding-bottom:0}}
 </style></head><body>
 
 <div id="login" class="login"><div class="card" style="padding:28px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px">
@@ -131,7 +139,7 @@ input,select{font-family:inherit;font-size:14px}
 <button class="tab tab-on" data-t="t1" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Citas y clientes<span class="cnt hide" id="cntNuevos"></span></button>
 <button class="tab" data-t="t2" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"/><path d="m10.7 12.3 9.8-9.8M16 7l3 3"/></svg>Links y códigos</button>
 <button class="tab" data-t="t3" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2M10 6h4M10 10h4M10 14h4M10 18h4"/></svg>Oficinas</button>
-<button class="tab" data-t="t4" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>Alertas y comisiones</button>
+<button class="tab" data-t="t4" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/><circle cx="9" cy="7" r="4"/></svg>Comisiones</button>
 </nav></header>
 <main style="width:100%;max-width:1400px;margin:0 auto;padding:20px 24px 40px;display:flex;flex-direction:column;gap:16px">
 <div id="estado" class="muted" style="font-size:13px"></div>
@@ -150,6 +158,7 @@ input,select{font-family:inherit;font-size:14px}
 </div></section>
 
 <section id="t2" class="grid hide">
+<div id="alertas"></div>
 <div class="card" style="padding:16px"><input id="q2" class="fld" style="padding:12px 14px;font-size:16px" placeholder="Escribe nombre o teléfono (puede ser parcial)"></div>
 <div class="card" style="padding:18px 20px"><h2 class="h2" style="margin-bottom:6px">Códigos de hoy · todas las oficinas</h2><div style="overflow-x:auto"><table class="tb" style="min-width:700px"><colgroup><col style="width:10%"><col style="width:13%"><col style="width:23%"><col style="width:13%"><col style="width:13%"><col style="width:28%"></colgroup><thead><tr><th>OFICINA</th><th>HORARIO</th><th>CLIENTE</th><th>CÓDIGO</th><th>ESTADO</th><th class="r">ACCIÓN</th></tr></thead><tbody id="tbHoy"></tbody></table></div></div>
 <div id="resBusca" class="grid"></div>
@@ -162,7 +171,13 @@ input,select{font-family:inherit;font-size:14px}
 <div id="ofi" class="grid"></div>
 <div class="muted" style="font-size:12px;line-height:1.6"><b>Cómo se calcula.</b> <b>Dinero vendido</b> = paquetes en el mes en que se compran (a su precio completo) + horas sueltas en el mes en que se reservan; es bruto, con IVA y antes de la comisión de cobro. <b>Horas reservadas</b> = horas agendadas en el mes, ya usadas o por usar. <b>Ocupación</b> = horas reservadas ÷ horas abiertas del mes (14 h al día, de 8:00 a 22:00, por los días del mes; los domingos cuentan desde el 19 de octubre de 2026). <b>Paquetes</b> = comprados en el mes, sin cancelados, en la oficina donde se compraron. <b>Horas sueltas</b> = horas sin paquete con fecha de uso en el mes. <b>Vencidas</b> = horas de paquete que caducaron sin usarse. <b>Punto de equilibrio</b> = 68 horas al mes entre las dos oficinas. <b>Cliente activo</b> = reservó horas en el mes; <b>nuevo</b> = es su primer mes. <b>Recompra</b> = clientes con dos o más paquetes no cancelados. <b>Demanda</b> = horas reservadas hasta hoy; el promedio por día divide entre los días abiertos, y una reserva de varias horas cuenta en cada hora que ocupa.</div>
 </section>
-<section id="t4" class="grid hide"><div id="alertas" class="grid"></div></section>
+<section id="t4" class="grid hide">
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1 1 180px"><h2 class="h2" style="font-size:20px">Comisiones de agentes</h2><div class="muted" style="font-size:12px" id="comAct">&nbsp;</div></div>
+<div class="seg" id="vistaCom"><button class="on" data-m="mes" type="button">Mes</button><button data-m="anio" type="button">Año</button></div>
+<div style="display:flex;align-items:center;gap:4px"><button type="button" id="cPrev" class="btn btn-sm" aria-label="Anterior">‹</button><select id="cMes" class="fld" style="width:auto" aria-label="Mes"></select><select id="cAnio" class="fld" style="width:auto" aria-label="Año"></select><button type="button" id="cNext" class="btn btn-sm" aria-label="Siguiente">›</button></div></div>
+<div id="com" class="grid"></div>
+<div class="muted" style="font-size:12px;line-height:1.6"><b>Cómo se calcula.</b> Cuenta solo la <b>primera compra</b> de cada cliente que llegó por el agente, en el mes en que la hizo. <b>Comisión</b> = 20% del ingreso sin IVA. No cuentan pruebas ni compras canceladas.</div>
+</section>
 </main></div>
 
 <script>
@@ -191,7 +206,7 @@ async function entrar() {
 $('#btnLogin').onclick = entrar; $('#pin').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
 $('#salir').onclick = e => { e.preventDefault(); sessionStorage.removeItem('pin'); location.reload(); };
 $('#btnRef').onclick = () => cargar();
-document.querySelectorAll('.tab').forEach(b => b.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.classList.toggle('tab-on', x === b)); ['t1','t2','t3','t4'].forEach(t => $('#'+t).classList.toggle('hide', t !== b.dataset.t)); if (b.dataset.t === 't3') cargarIng(); });
+document.querySelectorAll('.tab').forEach(b => b.onclick = () => { document.querySelectorAll('.tab').forEach(x => x.classList.toggle('tab-on', x === b)); ['t1','t2','t3','t4'].forEach(t => $('#'+t).classList.toggle('hide', t !== b.dataset.t)); if (b.dataset.t === 't3') cargarIng(); if (b.dataset.t === 't4') cargarCom(); });
 
 function fixCli(c) {
   // Totales con TODOS los paquetes que aún no vencen por fecha (incluye los ya agotados)
@@ -209,7 +224,7 @@ async function cargar(silencio) {
     D.clientes.forEach(fixCli);
     if (!fecha) fecha = D.hoy;
     $('#estado').textContent = 'Actualizado ' + D.ahora.slice(11) + ' (hora de México)';
-    pintar(); if (!silencio && !$('#t3').classList.contains('hide')) cargarIng();
+    pintar(); if (!silencio && !$('#t3').classList.contains('hide')) cargarIng(); if (!silencio && !$('#t4').classList.contains('hide')) cargarCom();
   } catch (e) { $('#estado').textContent = 'Error: ' + e.message; if (/PIN|intentos/.test(e.message)) { sessionStorage.removeItem('pin'); location.reload(); } }
 }
 function coincide(c, q) { q = q.trim().toLowerCase(); if (!q) return true; const d = q.replace(/\D/g,''); return c.nombre.toLowerCase().includes(q) || (d.length >= 3 && c.tel.includes(d)); }
@@ -364,16 +379,55 @@ function pintarPanel() {
   }
 }
 
-function pintarAlertas() {
-  const cl = D.clientes, venc = cl.filter(c => c.estado === 'activo' && c.dias !== null && c.dias <= 7).sort((a,b) => a.dias - b.dias);
-  const sinCodigo = D.reservas.filter(r => r.estado === 'activa' && !r.codigo && (r.fecha + ' ' + r.fin) > D.ahora);
-  const ag = {}; cl.forEach(c => { if (!c.agente) return; const a = ag[c.agente] || (ag[c.agente] = { n: 0, bruto: 0 }); a.n++; a.bruto += c.lotes.reduce((s, l) => s + l.pagado, 0); });
-  const fila = (t, sub, chip) => `<div class="row" style="justify-content:space-between"><div><b>${t}</b><div class="muted" style="font-size:12px">${sub}</div></div>${chip}</div>`;
-  $('#alertas').innerHTML = `<div class="card" style="padding:18px 20px"><h2 class="h2" style="margin-bottom:6px">Paquetes por vencer (7 días)</h2>${venc.map(c => fila(esc(c.nombre), esc(fmtTel(c.tel)) + ' · ' + c.restantes + ' h sin usar · vence ' + fmtF(c.vence), `<span class="chip c-red">${c.dias} días</span>`)).join('') || '<div class="muted" style="font-size:13px">Ninguno</div>'}</div>
-  <div class="card" style="padding:18px 20px"><h2 class="h2" style="margin-bottom:6px">Reservas futuras sin código de acceso</h2>${sinCodigo.map(r => fila(esc(r.nombre), 'Of. ' + r.oficina + ' · ' + fmtF(r.fecha) + ' ' + r.hora + '–' + r.fin, '<span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="chip c-red">Sin código</span>' + btnGen(r) + '</span>')).join('') || '<div class="muted" style="font-size:13px">Todas tienen código</div>'}</div>
-  <div class="card" style="padding:18px 20px"><h2 class="h2" style="margin-bottom:6px">Comisiones de agentes (estimado)</h2><div class="muted" style="font-size:12px;margin-bottom:8px">Neto = vendido ÷ 1.16 (IVA) − 4.3% Mercado Pago · comisión 20% sobre el neto. Es una estimación: ajusta si el pago fue por transferencia.</div>
-  <div style="overflow-x:auto"><table class="tb" style="min-width:560px"><colgroup><col style="width:30%"><col style="width:14%"><col style="width:20%"><col style="width:18%"><col style="width:18%"></colgroup><thead><tr><th>AGENTE</th><th>CLIENTES</th><th>VENDIDO</th><th>NETO</th><th>COMISIÓN 20%</th></tr></thead><tbody>${Object.keys(ag).map(k => { const a = ag[k], neto = a.bruto / 1.16 - a.bruto * 0.043; return `<tr style="cursor:default"><td><b>${esc(k)}</b></td><td class="num">${a.n}</td><td class="num">${money(a.bruto)}</td><td class="num">${money(neto)}</td><td class="num"><b>${money(neto * 0.2)}</b></td></tr>`; }).join('') || '<tr style="cursor:default"><td colspan="5" class="muted" style="height:60px">Aún no hay clientes con agente asignado.</td></tr>'}</tbody></table></div></div>`;
+function pintarAlertas() { // reservas futuras sin código: arriba de la pestaña Links y códigos
+  const l = D.reservas.filter(r => r.estado === 'activa' && !r.codigo && (r.fecha + ' ' + r.fin) > D.ahora).sort((a, b) => (a.fecha + a.hora).localeCompare(b.fecha + b.hora));
+  $('#alertas').innerHTML = l.length ? `<div class="card" style="padding:18px 20px;border-left:4px solid #b42318"><h2 class="h2">${l.length === 1 ? '1 reserva sin código de acceso' : l.length + ' reservas sin código de acceso'}</h2><div class="muted" style="font-size:13px;margin:2px 0 6px">El cliente no podrá entrar hasta que generes su código.</div>${l.map(r => `<div class="row" style="justify-content:space-between;padding-left:0"><div><b>${esc(r.nombre)}</b><div class="muted" style="font-size:12px">Oficina ${r.oficina} · ${fmtF(r.fecha)} · ${r.hora}–${r.fin}</div></div>${btnGen(r)}</div>`).join('')}</div>`
+    : '<div class="card" style="padding:14px 20px;display:flex;align-items:center;gap:10px"><span class="chip c-green">Al día</span><span>Todas las reservas próximas tienen código de acceso.</span></div>';
   ligarGen();
+}
+
+// ── Comisiones de agentes ──
+const MESL = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+const mon2 = n => '$' + n.toLocaleString('es-MX', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const CHIP = { 'Básico': 'c-teal', 'Plus': 'c-violet', 'Business': 'c-blue', 'Hora suelta': 'c-amber' };
+let COM = null, modoCom = 'mes', comMes = '', comTab = 'resumen';
+$('#cMes').innerHTML = MESL.map((m, i) => `<option value="${i + 1}">${m}</option>`).join('');
+document.querySelectorAll('#vistaCom button').forEach(b => b.onclick = () => { modoCom = b.dataset.m; pintarCom(); });
+const irCom = (y, m) => { comMes = y + '-' + String(m).padStart(2, '0'); COM && COM.anio === String(y) ? pintarCom() : cargarCom(); };
+const movCom = n => { let [y, m] = comMes.split('-').map(Number); if (modoCom === 'anio') y += n; else { m += n; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } } if (y >= 2026 && y <= +D.hoy.slice(0, 4)) irCom(y, m); };
+$('#cPrev').onclick = () => movCom(-1); $('#cNext').onclick = () => movCom(1);
+$('#cMes').onchange = $('#cAnio').onchange = () => irCom($('#cAnio').value, $('#cMes').value);
+async function cargarCom() {
+  if (!D) return; if (!comMes) comMes = D.hoy.slice(0, 7);
+  const anio = comMes.slice(0, 4); $('#comAct').textContent = 'Cargando…';
+  try { const x = await api('comisiones', { anio }); if (comMes.slice(0, 4) !== anio) return; COM = x; $('#comAct').textContent = 'Por la primera compra de cada cliente nuevo'; pintarCom(); }
+  catch (e) { COM = null; $('#comAct').innerHTML = '&nbsp;'; $('#com').innerHTML = `<div class="card" style="padding:20px">No se pudieron cargar las comisiones: ${esc(e.message)}</div>`; }
+}
+function pintarCom() {
+  if (!COM) return;
+  const [y, m] = comMes.split('-'), esMes = modoCom === 'mes', anios = []; for (let a = 2026; a <= +D.hoy.slice(0, 4); a++) anios.push(a);
+  document.querySelectorAll('#vistaCom button').forEach(b => b.classList.toggle('on', b.dataset.m === modoCom));
+  $('#cMes').value = +m; $('#cMes').classList.toggle('hide', !esMes); $('#cAnio').innerHTML = anios.map(a => `<option>${a}</option>`).join(''); $('#cAnio').value = y;
+  const per = esMes ? MESL[m - 1].toLowerCase() + ' ' + y : y, suma = (l, k) => l.reduce((t, v) => t + v[k], 0);
+  const ag = {}; COM.ventas.forEach(v => { const k = v.agente.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); (ag[k] || (ag[k] = { nombre: v.agente, todas: [] })).todas.push(v); });
+  const lista = Object.values(ag).map(a => { a.v = esMes ? a.todas.filter(v => v.fecha.slice(0, 7) === comMes) : a.todas; a.com = suma(a.v, 'comision'); return a; }).filter(a => a.v.length).sort((a, b) => b.com - a.com);
+  if (!lista.length) { $('#com').innerHTML = `<div class="card" style="padding:40px 20px;text-align:center"><div style="font-size:18px;font-weight:600">Sin comisiones en ${per}</div><div class="muted" style="margin-top:4px">Ningún cliente nuevo llegó por agente en este periodo.</div></div>`; return; }
+  $('#com').innerHTML = (lista.length > 1 ? `<div class="card ctot"><span>Total por pagar a ${lista.length} agentes · ${per}</span><b class="num">${mon2(suma(lista, 'com'))}</b></div>` : '') + lista.map(a => tarjetaAg(a, per, esMes, y, suma)).join('');
+  document.querySelectorAll('#com [data-ct]').forEach(b => b.onclick = () => { comTab = b.dataset.ct; pintarCom(); });
+  document.querySelectorAll('#com [data-cm]').forEach(b => b.onclick = () => { modoCom = 'mes'; irCom(y, b.dataset.cm); });
+}
+function tarjetaAg(a, per, esMes, y, suma) {
+  const v = a.v, ing = suma(v, 'cobrado'), neto = suma(v, 'neto'), hs = suma(v, 'horas'), paq = v.filter(x => x.tipo !== 'Hora suelta').length, su = v.length - paq;
+  const mix = [paq ? paq + ' con paquete' : '', su ? su + (su === 1 ? ' con hora suelta' : ' con horas sueltas') : ''].filter(Boolean).join(' · ');
+  const pm = MES.map((n, i) => suma(a.todas.filter(x => +x.fecha.slice(5, 7) === i + 1), 'comision')), max = Math.max(...pm), hoyM = D.hoy.slice(0, 4) === y ? +D.hoy.slice(5, 7) : 12, sel = esMes ? +comMes.slice(5) : 0;
+  const resumen = `<div class="cres"><div>
+    <div class="tres" style="margin-top:0;padding-top:0;border-top:0;grid-template-columns:1fr 1fr"><div><div class="lb2">Clientes nuevos</div><div class="vl num">${v.length}</div><div class="nt2">${mix}</div></div><div><div class="lb2">Horas compradas</div><div class="vl num">${hs}<small> h</small></div><div class="nt2">en su primera compra</div></div></div>
+    <div class="cta num"><div><span>Ingreso con IVA</span><b>${mon2(ing)}</b></div><div><span>Menos IVA (16%)</span><b>−${mon2(ing - neto)}</b></div><div class="s"><span>Ingreso sin IVA</span><b>${mon2(neto)}</b></div><div class="f"><span>Comisión 20%</span><b>${mon2(a.com)}</b></div></div></div>
+    <div><div class="lb2" style="font-weight:600;color:#16212c;font-size:14px">Comisión por mes · ${y}</div><div class="cbar">${pm.map((x, i) => i + 1 > hoyM ? '' : i + 1 < 10 && y === '2026' ? '' : `<button type="button" data-cm="${i + 1}" class="${sel === i + 1 ? 'on' : ''}" title="Ver ${MESL[i].toLowerCase()}"><b class="num">${money(x)}</b><i style="height:${x ? Math.max(6, x / max * 130) : 2}px"></i><span>${MES[i]}</span></button>`).join('')}</div></div></div>`;
+  const detalle = `<table class="fin cdet"><thead><tr><th>Cliente</th><th style="text-align:left">Primera compra</th><th>Horas</th><th>Ingreso con IVA</th><th>Sin IVA</th><th>Comisión 20%</th></tr></thead><tbody>${v.map(x => `<tr><td><b>${esc(x.nombre)}</b><div class="muted" style="font-size:12px">${fmtF(x.fecha)}</div></td><td data-l="Compra" style="text-align:left"><span class="chip ${CHIP[x.tipo] || 'c-grey'}">${esc(x.tipo)}</span></td><td data-l="Horas">${x.horas} h</td><td data-l="Ingreso con IVA">${mon2(x.cobrado)}</td><td data-l="Sin IVA">${mon2(x.neto)}</td><td data-l="Comisión 20%" class="cc">${mon2(x.comision)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total · ${v.length} ${v.length === 1 ? 'cliente' : 'clientes'}</td><td></td><td data-l="Horas">${hs} h</td><td data-l="Ingreso con IVA">${mon2(ing)}</td><td data-l="Sin IVA">${mon2(neto)}</td><td data-l="Comisión 20%" class="cc">${mon2(a.com)}</td></tr></tfoot></table>`;
+  return `<div class="card" style="overflow:hidden"><div class="chead"><div class="av" style="width:52px;height:52px;font-size:18px;background:#fff;color:#0f6b62">${esc(ini(a.nombre))}</div><div style="flex:1;min-width:0"><div style="font-size:20px;font-weight:700;line-height:1.2">${esc(a.nombre)}</div><div style="opacity:.85;font-size:13px">Agente</div></div><div class="cpago"><div>Comisión de ${per}</div><b class="num">${mon2(a.com)}</b></div></div>
+  <div class="ctabs"><button type="button" class="tabu ${comTab === 'resumen' ? 'tabu-on' : ''}" data-ct="resumen">Resumen</button><button type="button" class="tabu ${comTab === 'detalle' ? 'tabu-on' : ''}" data-ct="detalle">Detalle por cliente (${v.length})</button></div>
+  <div class="cbody">${comTab === 'resumen' ? resumen : detalle}</div></div>`;
 }
 
 function estadoCodigo(r) {
