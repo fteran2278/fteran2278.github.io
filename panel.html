@@ -118,6 +118,8 @@ input,select{font-family:inherit;font-size:14px}
 @media(max-width:900px){.cres{grid-template-columns:1fr}}
 @media(max-width:640px){.chead{padding:18px 16px}.ctabs{padding:6px 12px 0}.cenv{padding:14px 16px}.cenv .btn{flex:1 1 130px}.cpago{flex:1 1 100%;text-align:left}.cbody{padding:18px 16px}.cbar{gap:6px;min-height:170px}.cbar b{font-size:11px}
 .cdet,.cdet tbody,.cdet tfoot{display:block}.cdet thead{display:none}.cdet tr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 10px;padding:14px 0;border-bottom:1px solid #e9edf1}.cdet td{display:block;padding:0!important;border:0!important;text-align:left}.cdet td:first-child{grid-column:1/3}.cdet td:nth-child(2){text-align:right!important}.cdet td:nth-child(2)::before{display:none!important}.cdet td:nth-child(3){grid-column:1/-1;color:#5b6876}.cdet td:nth-child(3)::before{display:none!important}.cdet td[data-l]::before{content:attr(data-l);display:block;font-size:11px;font-weight:500;color:#5b6876}.cdet tfoot tr{border-top:2px solid #16212c;border-bottom:0;padding-bottom:0}}
+.sgr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px;padding-bottom:8px;border-bottom:1px solid #e9edf1;font-size:13px}.srow{display:grid;grid-template-columns:minmax(0,2.2fr) 1fr 1fr 1.2fr auto;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #eef1f4;font-size:14px}.srow i{display:block;font-style:normal;font-size:11px;font-weight:600;color:#5b6876}.srow .btn,.tb .sacc .btn{text-decoration:none;text-align:center}.sacc{display:flex;flex-direction:column;gap:6px;align-items:stretch}.srow .sacc{min-width:124px}.lk{border:0;background:none;padding:2px;font-size:12px;color:#5b6876;text-decoration:underline;cursor:pointer}.lk:hover{color:#16212c}.lk:disabled{opacity:.5}
+@media(max-width:640px){.srow{grid-template-columns:repeat(3,1fr);gap:10px}.srow>:first-child,.srow>:last-child{grid-column:1/-1}.srow .sacc{flex-direction:row;align-items:center}.srow .sacc .btn{flex:1}.lk{padding:10px 6px}#filtro{width:100%}#filtro button{flex:1 1 0;padding:7px 6px;font-size:13px}}
 </style></head><body>
 
 <div id="login" class="login"><div class="card" style="padding:28px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px">
@@ -149,11 +151,12 @@ input,select{font-family:inherit;font-size:14px}
 <div id="nuevos" class="hide"></div>
 <div class="card" style="padding:18px 20px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h2 class="h2" style="flex:1">Calendario de citas · <span id="calFecha"></span></h2>
 <div class="seg" id="vista"><button class="on" data-v="dia">Día</button><button data-v="semana">Semana</button></div><button class="btn btn-sm" id="dPrev" type="button">‹</button><button class="btn btn-sm" id="dHoy" type="button">Hoy</button><button class="btn btn-sm" id="dNext" type="button">›</button></div>
-<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><span class="chip c-teal">Oficina 11</span><span class="chip c-violet">Oficina 12</span><span class="chip c-grey">Paquete = relleno</span><span class="chip c-grey" style="border:1px dashed #8793a0;background:#fff">Hora suelta = borde punteado</span><span class="chip c-grey">En curso = color fuerte</span><span class="chip c-amber" style="opacity:.6">Sin acceso registrado (próximamente)</span></div>
+<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px"><span class="chip c-teal">Oficina 11</span><span class="chip c-violet">Oficina 12</span><span class="chip c-grey">Paquete = relleno</span><span class="chip c-grey" style="border:1px dashed #8793a0;background:#fff">Hora suelta = borde punteado</span><span class="chip c-grey">En curso = color fuerte</span></div>
 <div id="selOf" class="seg" style="display:none;width:max-content;margin-bottom:10px"></div><div id="cal" style="overflow-x:auto"></div></div>
 <div class="two" style="display:flex;gap:16px;align-items:flex-start">
-<div class="card" style="flex:1 1 640px;min-width:0;padding:18px 20px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h2 class="h2" style="flex:1">Clientes</h2><div class="seg" id="filtro"><button class="on" data-f="todos">Todos</button><button data-f="activo">Con horas</button><button data-f="porvencer">Por vencer</button></div></div>
-<div style="overflow-x:auto"><table class="tb"><colgroup><col style="width:25%"><col style="width:14%"><col style="width:14%"><col style="width:13%"><col style="width:12%"><col style="width:12%"><col style="width:10%"></colgroup><thead><tr><th>CLIENTE</th><th>PAQUETE</th><th>HORAS</th><th>VENCE</th><th>PAGADO</th><th>ORIGEN</th><th>SUELTAS</th></tr></thead><tbody id="tbCli"></tbody></table></div></div>
+<div class="card" style="flex:1 1 640px;min-width:0;padding:18px 20px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px"><h2 class="h2" style="flex:1">Clientes</h2><div class="seg" id="filtro"><button class="on" data-f="activo">Paquetes con horas</button><button data-f="porvencer">Paquetes por vencer</button><button data-f="sueltas" id="fSu" class="hide">Horas sueltas</button></div></div>
+<div id="listaSu" class="hide"></div>
+<div id="listaPaq" style="overflow-x:auto"><table class="tb" style="min-width:700px"><colgroup><col style="width:22%"><col style="width:17%"><col style="width:11%"><col style="width:11%"><col style="width:10%"><col style="width:12%"><col style="width:17%"></colgroup><thead><tr><th>CLIENTE</th><th>PAQUETE</th><th>HORAS</th><th>VENCE</th><th>PAGADO</th><th>ORIGEN</th><th>MENSAJE</th></tr></thead><tbody id="tbCli"></tbody></table></div></div>
 <aside class="card" id="panelCli" style="flex:0 0 380px;padding:20px"></aside>
 </div></section>
 
@@ -182,7 +185,7 @@ input,select{font-family:inherit;font-size:14px}
 
 <script>
 const API_URL = 'https://script.google.com/macros/s/AKfycbxBgatER8FfXet2yJlJLGUIRIEdsNa0KV_yCoG9_xwUjZ7QtSzaJ7ypApjq4-Lwn40D-w/exec';
-let PIN = '', D = null, ING = null, selCli = null, fecha = null, filtro = 'todos';
+let PIN = '', D = null, ING = null, selCli = null, fecha = null, filtro = 'activo';
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '$' + Math.round(n).toLocaleString('es-MX');
@@ -259,10 +262,8 @@ function pintarNuevos() {
 function pintarKpis() {
   const k = D.kpis;
   $('#kpis').innerHTML = [
-    ['CITAS HOY', k.citasHoy, 'reservas activas de hoy', '#16212c'],
-    ['CLIENTES CON HORAS', k.clientesActivos, 'paquetes vigentes', '#0b5149'],
+    ['CITAS HOY', k.citasHoy, '', '#16212c'],
     ['VENCEN EN 7 DÍAS', k.vencen7, k.horasEnRiesgo + ' horas sin usar en riesgo', '#9c1f12'],
-    ['SIN ACCESO REGISTRADO', '—', 'se activa con el registro de TTLock', '#9aa5b1'],
   ].map(x => `<div class="card kpi"><div class="t">${x[0]}</div><div class="v num" style="color:${x[3]}">${x[1]}</div><div class="muted" style="font-size:12px">${x[2]}</div></div>`).join('');
 }
 
@@ -325,20 +326,77 @@ function pintarCal() {
 
 document.querySelectorAll('#filtro button').forEach(b => b.onclick = () => { filtro = b.dataset.f; document.querySelectorAll('#filtro button').forEach(x => x.classList.toggle('on', x === b)); pintarClientes(); });
 function listaCli() {
-  const q = $('#q').value;
-  return D.clientes.filter(c => coincide(c, q) && (filtro === 'todos' || (filtro === 'activo' && c.estado === 'activo') || (filtro === 'porvencer' && c.estado === 'activo' && c.dias !== null && c.dias <= 7)))
+  const q = $('#q').value.trim();
+  // Al buscar se revisan todos los clientes, aunque ya no tengan paquete con horas
+  return D.clientes.filter(c => coincide(c, q) && (q || (filtro === 'activo' && (c.estado === 'activo' || c.estado === 'agotado')) || (filtro === 'porvencer' && c.estado === 'activo' && c.dias !== null && c.dias <= 7)))
     .sort((a,b) => (a.estado === 'activo' ? 0 : 1) - (b.estado === 'activo' ? 0 : 1) || (a.vence || '9') .localeCompare(b.vence || '9'));
 }
+// ── Horas sueltas: personas que nunca han comprado paquete, agrupadas por lo que conviene hacer ──
+const GSU = [
+  ['paquete', 'Ofrecer paquete', '5 horas o más en los últimos 30 días', 'c-green', x => `ya usaste ${x.horas30} horas con nosotros en los últimos 30 días. Te puede convenir un paquete: Básico de 5 horas por $600 o Plus de 10 horas por $1,100, vigentes 30 días. Lo compras aquí: https://despacios.com.mx`],
+  ['frecuente', 'Frecuentes', 'han reservado 2 fechas o más', 'c-teal', x => x.proxima ? `te esperamos el ${fmtF(x.proxima)} a las ${x.proxima.slice(11)}. ¡Nos vemos pronto!` : 'gracias por seguir con nosotros. Cuando necesites tu siguiente cita, resérvala aquí en el horario que te acomode: https://despacios.com.mx'],
+  ['nuevo', 'Nuevos', 'su primera cita es reciente o está por venir', 'c-blue', x => x.proxima ? `gracias por reservar. Te esperamos el ${fmtF(x.proxima)} a las ${x.proxima.slice(11)}. Cualquier duda, aquí estoy.` : 'gracias por tu visita. ¿Qué te pareció el espacio? Cuando necesites otra hora, resérvala aquí: https://despacios.com.mx'],
+  ['recuperar', 'Por recuperar', 'más de 30 días sin venir', 'c-amber', x => 'hace tiempo que no te vemos. Si necesitas una oficina por hora, puedes ver los horarios disponibles y reservar aquí: https://despacios.com.mx'],
+];
+// ── Mensajes a clientes con paquete: uno por paquete; al escribirle descansa hasta que compre otro ──
+const compraDe = c => c.lotes.filter(l => l.vence > D.ahora).map(l => l.compra).sort().pop() || '';
+function msgPaq(c) {
+  const g = (D.seguimiento || {})[c.tel], porV = c.estado === 'activo' && c.dias !== null && c.dias <= 7;
+  const lv = c.lotes.filter(l => l.restantes > 0 && l.vence === c.vence), n = porV ? lv.reduce((t, l) => t + l.restantes, 0) : c.restantes, paq = porV ? lv[0].paquete : c.paquete, hs = n === 1 ? '1 hora' : n + ' horas', q = n === 1 ? 'te queda' : 'te quedan';
+  const txt = !D.seguimiento || !c.linkCuenta ? '' : c.estado === 'agotado' ? `ya usaste todas las horas de tu paquete ${c.paquete}. Gracias por tu confianza. Para seguir reservando, renuévalo aquí: ${c.linkCuenta}`
+    : c.estado !== 'activo' ? '' : porV ? `${q} ${hs} de tu paquete ${paq} y ${n === 1 ? 'vence' : 'vencen'} el ${fmtF(c.vence)}. Para que no ${n === 1 ? 'la pierdas, resérvala' : 'las pierdas, resérvalas'} aquí en el horario que te acomode: ${c.linkCuenta}`
+    : n <= 2 ? `${q} ${hs} de tu paquete ${c.paquete}. Para que no te quedes sin horas, puedes comprar más aquí: ${c.linkCuenta}` : '';
+  if (!txt) return '<span class="muted">—</span>';
+  if (c.tel.length !== 10) return '<span class="muted" style="font-size:12px">Falta teléfono</span>';
+  const btn = (e, t) => `<button class="lk" type="button" data-seg="${e}" data-tel="${esc(c.tel)}">${t}</button>`;
+  if (g && g[0] === 'n') return `<div class="sacc"><span class="muted" style="font-size:12px">No se le escribe</span>${btn('', 'Volver a incluir')}</div>`;
+  if (g && g[3] && g[3] === compraDe(c)) return `<div class="sacc"><span class="muted" style="font-size:12px">Escrito el ${fmtF(g[1])}</span>${btn('', 'No lo envié')}</div>`;
+  return `<div class="sacc"><a class="btn btn-sm" data-wa="${esc(c.tel)}" target="_blank" rel="noopener" href="https://wa.me/52${esc(c.tel)}?text=${encodeURIComponent(`Hola ${c.nombre.trim().split(/\s+/)[0]}, ${txt}`)}">WhatsApp</a>${btn('n', 'No escribirle')}</div>`;
+}
+function ligarSeg(caja, buscar) {
+  document.querySelectorAll(caja + ' [data-seg]').forEach(b => b.onclick = e => { e.stopPropagation(); b.disabled = true; marcarSeg(buscar(b.dataset.tel), b.dataset.seg); });
+  document.querySelectorAll(caja + ' [data-wa]').forEach(a => a.addEventListener('click', e => { e.stopPropagation(); marcarSeg(buscar(a.dataset.wa), 'e'); }));
+}
+function filaSuelta(c) {
+  const msg = GSU.find(g => g[0] === c.grupo)[4], txt = `Hola ${c.nombre.trim().split(/\s+/)[0]}, ${msg(c)}`;
+  const btn = (e, t) => `<button class="lk" type="button" data-seg="${e}" data-tel="${esc(c.tel)}">${t}</button>`;
+  const acc = !c.tel ? '<span class="muted" style="font-size:12px">Falta teléfono</span>'
+    : c.aviso === 'no' ? btn('', 'Volver a incluir')
+    : c.aviso === 'espera' ? btn('', 'No lo envié') + btn('n', 'No escribirle más')
+    : `<a class="btn btn-sm" data-wa="${esc(c.tel)}" target="_blank" rel="noopener" href="https://wa.me/52${esc(c.tel)}?text=${encodeURIComponent(txt)}">WhatsApp</a>` + btn('n', 'No escribirle más');
+  return `<div class="srow"><div class="cell-name">${av(c.nombre)}<div><b>${esc(c.nombre)}</b><div class="muted num" style="font-size:12px">${esc(fmtTel(c.tel) || 'sin teléfono válido')}</div></div></div>
+  <div><i>Citas</i><b class="num">${c.citas}</b> <span class="muted num">· ${c.horas} h</span></div><div><i>Última visita</i><span class="num">${fmtF(c.ultima)}</span></div>
+  ${c.aviso === 'espera' ? `<div><i>Escrito el ${fmtF(c.escrito)}</i><span class="num">vuelve el ${fmtF(c.vuelve)}</span></div>` : `<div><i>Próxima cita</i><span class="num">${c.proxima ? `<b>${fmtF(c.proxima)}</b> ${c.proxima.slice(11)}` : '—'}</span></div>`}
+  <div class="sacc">${acc}</div></div>`;
+}
+async function marcarSeg(c, estado) {
+  if (!c) return;
+  try { await api('seguimiento', { tel: c.tel, estado, citas: c.citas || 0, compra: c.lotes ? compraDe(c) : '' }); await cargar(true); } catch (e) { aviso('No se guardó: ' + e.message); }
+}
+function pintarSueltas() {
+  const l = (D.sueltas || []).slice().sort((a, b) => b.citas - a.citas || b.ultima.localeCompare(a.ultima)), act = l.filter(c => !c.aviso);
+  const sec = (tit, chip, nota, x) => x.length ? `<div class="sgr"><span class="chip ${chip}">${tit} · ${x.length}</span><span class="muted">${nota}</span></div>` + x.map(filaSuelta).join('') : '';
+  $('#listaSu').innerHTML = `<div class="muted" style="font-size:13px;margin-bottom:4px">${l.length} personas rentan por hora y nunca han comprado paquete.</div>`
+    + GSU.map(g => sec(g[1], g[3], g[2], act.filter(c => c.grupo === g[0]))).join('')
+    + sec('Ya les escribiste', 'c-grey', 'regresan a su grupo a los 30 días, o antes si reservan otra vez', l.filter(c => c.aviso === 'espera'))
+    + sec('No escribirles', 'c-grey', 'no se vuelven a sugerir', l.filter(c => c.aviso === 'no'));
+  ligarSeg('#listaSu', t => D.sueltas.find(x => x.tel === t));
+}
 function pintarClientes() {
+  const su = filtro === 'sueltas' && !!D.sueltas && !$('#q').value.trim();
+  $('#fSu').classList.toggle('hide', !D.sueltas);
+  $('#listaSu').classList.toggle('hide', !su); $('#listaPaq').classList.toggle('hide', su); $('#panelCli').classList.toggle('hide', su);
+  if (su) pintarSueltas();
   const l = listaCli();
   $('#tbCli').innerHTML = l.map(c => `<tr data-id="${esc(c.id)}" class="${selCli === c.id ? 'tb-on' : ''}">
   <td><div class="cell-name">${av(c.nombre)}<div><b>${esc(c.nombre)}</b>${esNuevo(c.id) ? ' <span class="chip c-teal" style="padding:1px 8px;font-size:11px">Nuevo</span>' : ''}<div class="muted num" style="font-size:12px">${esc(fmtTel(c.tel))}</div></div></div></td>
-  <td>${c.paquete ? `<b>${esc(c.paquete)}</b>` : '<span class="muted">—</span>'}${c.estado === 'agotado' ? '<div><span class="chip c-amber">Horas agotadas</span></div>' : c.estado === 'vencido' ? '<div><span class="chip c-grey">Vencido</span></div>' : ''}</td>
+  <td>${c.paquete ? `<b>${esc(c.paquete)}</b>` : '<span class="muted">—</span>'}${c.estado === 'agotado' ? '<div><span class="chip c-amber">Renovar</span></div>' : c.estado === 'vencido' ? '<div><span class="chip c-grey">Vencido</span></div>' : ''}</td>
   <td class="num">${c.estado === 'activo' || c.compradas ? `<b>${c.restantes}</b> de ${c.compradas}<div class="bar" style="margin-top:5px"><span style="width:${c.compradas ? c.restantes / c.compradas * 100 : 0}%"></span></div>` : '<span class="muted">—</span>'}</td>
   <td>${c.estado === 'activo' || c.estado === 'agotado' ? `<div class="num">${fmtF(c.vence)}</div>${c.dias !== null && c.dias <= 7 ? `<span class="chip c-red">${c.dias} días</span>` : ''}${c.otros ? `<div class="muted" style="font-size:12px">+${c.otros} ${esc(c.otroNombre)} · ${fmtF(c.otroVence)}</div>` : ''}` : '<span class="muted">—</span>'}</td>
   <td class="num">${c.valor ? money(c.valor) : '—'}</td>
   <td>${c.origen ? `<span class="chip c-grey">${esc(c.origen)}</span>` : '<span class="muted">sin dato</span>'}${c.agente ? `<div class="muted" style="font-size:12px">${esc(c.agente)}</div>` : ''}</td>
-  <td class="num">${c.sueltas || '—'}</td></tr>`).join('') || '<tr><td colspan="7" class="muted" style="height:80px">Sin resultados</td></tr>';
+  <td>${msgPaq(c)}</td></tr>`).join('') || '<tr><td colspan="7" class="muted" style="height:80px">Sin resultados</td></tr>';
+  ligarSeg('#tbCli', t => D.clientes.find(x => x.tel === t && x.linkCuenta && (x.estado === 'activo' || x.estado === 'agotado')));
   document.querySelectorAll('#tbCli tr[data-id]').forEach(tr => tr.onclick = () => { selCli = tr.dataset.id; pintarClientes(); pintarPanel(); if (innerWidth <= 760) $('#panelCli').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 }
 
