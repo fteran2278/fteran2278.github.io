@@ -237,26 +237,21 @@ $('#q2').oninput = () => { $('#q').value = $('#q2').value; pintarClientes(); pin
 function pintar() { calcNuevos(); pintarNuevos(); pintarAlertas(); pintarKpis(); pintarCal(); pintarClientes(); pintarPanel(); pintarHoy(); pintarBusqueda(); }
 
 
-// ── Nuevos registros: clientes que aún no has marcado como vistos (se guarda en este navegador) ──
-const LS_VISTOS = 'despacios_vistos';
+// ── Clientes sin canal: salen aquí hasta que se captura cómo llegaron ──
 let nuevos = [];
-function leerVistos() { try { return JSON.parse(localStorage.getItem(LS_VISTOS) || 'null'); } catch (e) { return null; } }
-function guardarVistos(a) { try { localStorage.setItem(LS_VISTOS, JSON.stringify(a)); } catch (e) {} }
-const esNuevo = id => nuevos.some(c => c.id === id);
-function calcNuevos() {
-  const v = leerVistos(), ids = D.clientes.map(c => c.id);
-  if (v === null) { guardarVistos(ids); nuevos = []; return; }   // primera vez en este navegador: todo lo actual cuenta como visto
-  const s = new Set(v); nuevos = D.clientes.filter(c => !s.has(c.id));
+function calcNuevos() { // si la misma persona (teléfono o correo) ya tiene canal en otro registro, no se vuelve a pedir
+  const claves = c => [c.tel.length === 10 ? c.tel : '', (c.correo || '').trim().toLowerCase()].filter(Boolean);
+  const ya = new Set(D.clientes.filter(c => c.origen).flatMap(claves)), visto = new Set();
+  nuevos = D.clientes.filter(c => { const k = claves(c); if (c.origen || k.some(x => ya.has(x) || visto.has(x))) return false; k.forEach(x => visto.add(x)); return true; });
 }
 function pintarNuevos() {
   const b = $('#cntNuevos'), box = $('#nuevos');
   b.textContent = nuevos.length; b.classList.toggle('hide', !nuevos.length);
   box.classList.toggle('hide', !nuevos.length);
   if (!nuevos.length) { box.innerHTML = ''; return; }
-  box.innerHTML = `<div class="card" style="padding:18px 20px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><h2 class="h2" style="flex:1">Nuevos registros <span class="chip c-red" style="margin-left:6px">${nuevos.length}</span></h2><button class="btn btn-sm" id="btnVistos" type="button">Marcar como vistos</button></div>
-  ${nuevos.map(c => { const f1 = c.lotes.map(l => l.compra).filter(Boolean).sort()[0], tipo = (c.paquete ? 'Paquete ' + esc(c.paquete) : c.sueltas ? 'Hora suelta' : 'Sin compra aún') + (f1 ? ' · compró ' + fmtF(f1) : ''); return `<div class="row" data-nid="${esc(c.id)}" style="justify-content:space-between;cursor:pointer"><div class="cell-name">${av(c.nombre)}<div><b>${esc(c.nombre)}</b><div class="muted num" style="font-size:12px">${esc(fmtTel(c.tel))} · ${tipo}</div></div></div><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${c.origen ? `<span class="chip c-grey">${esc(c.origen)}</span>` : '<span class="chip c-amber">Falta canal de origen</span>'}<span class="chip c-teal">Nuevo</span></span></div>`; }).join('')}</div>`;
-  $('#btnVistos').onclick = () => { guardarVistos(D.clientes.map(c => c.id)); nuevos = []; pintarNuevos(); pintarClientes(); };
-  box.querySelectorAll('[data-nid]').forEach(r => r.onclick = () => { selCli = r.dataset.nid; tabCli = 'datos'; pintarClientes(); pintarPanel(); $('#panelCli').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  box.innerHTML = `<div class="card" style="padding:18px 20px"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px"><h2 class="h2" style="flex:1">Falta el canal <span class="chip c-red" style="margin-left:6px">${nuevos.length}</span></h2></div>
+  ${nuevos.map(c => { const f1 = c.lotes.map(l => l.compra).filter(Boolean).sort()[0], tipo = (c.paquete ? 'Paquete ' + esc(c.paquete) : c.sueltas ? 'Hora suelta' : 'Sin compra aún') + (f1 ? ' · compró ' + fmtF(f1) : ''); return `<div class="row" data-nid="${esc(c.id)}" style="justify-content:space-between;cursor:pointer"><div class="cell-name">${av(c.nombre)}<div><b>${esc(c.nombre)}</b><div class="muted num" style="font-size:12px">${esc(fmtTel(c.tel))} · ${tipo}</div></div></div><span style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><span class="btn btn-sm">Agregar canal</span></span></div>`; }).join('')}</div>`;
+  box.querySelectorAll('[data-nid]').forEach(r => r.onclick = () => { selCli = r.dataset.nid; tabCli = 'datos'; if (filtro === 'sueltas') document.querySelector('#filtro [data-f=activo]').click(); pintarClientes(); pintarPanel(); $('#panelCli').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
 }
 
 function pintarKpis() {
@@ -389,7 +384,7 @@ function pintarClientes() {
   if (su) pintarSueltas();
   const l = listaCli();
   $('#tbCli').innerHTML = l.map(c => `<tr data-id="${esc(c.id)}" class="${selCli === c.id ? 'tb-on' : ''}">
-  <td><div class="cell-name">${av(c.nombre)}<div><b>${esc(c.nombre)}</b>${esNuevo(c.id) ? ' <span class="chip c-teal" style="padding:1px 8px;font-size:11px">Nuevo</span>' : ''}<div class="muted num" style="font-size:12px">${esc(fmtTel(c.tel))}</div></div></div></td>
+  <td><div class="cell-name">${av(c.nombre)}<div><b>${esc(c.nombre)}</b><div class="muted num" style="font-size:12px">${esc(fmtTel(c.tel))}</div></div></div></td>
   <td>${c.paquete ? `<b>${esc(c.paquete)}</b>` : '<span class="muted">—</span>'}${c.estado === 'agotado' ? '<div><span class="chip c-amber">Renovar</span></div>' : c.estado === 'vencido' ? '<div><span class="chip c-grey">Vencido</span></div>' : ''}</td>
   <td class="num">${c.estado === 'activo' || c.compradas ? `<b>${c.restantes}</b> de ${c.compradas}<div class="bar" style="margin-top:5px"><span style="width:${c.compradas ? c.restantes / c.compradas * 100 : 0}%"></span></div>` : '<span class="muted">—</span>'}</td>
   <td>${c.estado === 'activo' || c.estado === 'agotado' ? `<div class="num">${fmtF(c.vence)}</div>${c.dias !== null && c.dias <= 7 ? `<span class="chip c-red">${c.dias} días</span>` : ''}${c.otros ? `<div class="muted" style="font-size:12px">+${c.otros} ${esc(c.otroNombre)} · ${fmtF(c.otroVence)}</div>` : ''}` : '<span class="muted">—</span>'}</td>
@@ -432,7 +427,7 @@ function pintarPanel() {
       const o = $('#fOrigen').value, a = $('#chkAg').checked ? $('#fAgente').value.trim() : '';
       if ($('#chkAg').checked && !a) { $('#msgG').textContent = 'Escribe el nombre del agente'; return; }
       $('#msgG').textContent = 'Guardando…';
-      try { await api('guardarOrigen', { clienteId: c.id, origen: o, agente: a }); c.origen = o; c.agente = a; $('#msgG').textContent = 'Guardado ✓'; pintarClientes(); } catch (e) { $('#msgG').textContent = e.message; }
+      try { await api('guardarOrigen', { clienteId: c.id, origen: o, agente: a }); c.origen = o; c.agente = a; $('#msgG').textContent = 'Guardado ✓'; calcNuevos(); pintarNuevos(); pintarClientes(); } catch (e) { $('#msgG').textContent = e.message; }
     };
   }
 }
