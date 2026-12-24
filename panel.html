@@ -101,7 +101,16 @@ input,select{font-family:inherit;font-size:14px}
   .seg button{padding:7px 10px}
 }
 .c-violet{background:#e8e3f4;color:#40286b}
-.btn-gen{background:#fff;border:1.5px solid #c9a227;color:#5c4500;font-weight:600}.btn-gen:hover{background:#fffaf0}.btn-gen:disabled{opacity:.6}.btn:disabled{opacity:.45;cursor:not-allowed}td.r{white-space:nowrap}</style></head><body>
+.btn-gen{background:#fff;border:1.5px solid #c9a227;color:#5c4500;font-weight:600}.btn-gen:hover{background:#fffaf0}.btn-gen:disabled{opacity:.6}.btn:disabled{opacity:.45;cursor:not-allowed}td.r{white-space:nowrap}.yr.hm{height:300px}.hm .st{width:72%;max-width:120px}.hm .st span{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600}.hm .st span+span{border-bottom:2px solid #fff}
+.hm em,.pil{font-style:normal;font-size:12px;font-weight:700;color:#7a4300;background:#fdebc8;border-radius:99px;padding:2px 9px;white-space:nowrap}.hm em{margin-bottom:5px;box-shadow:0 0 0 2px #fff}.hm em small{font-size:11px;font-weight:500}.hm .ej{height:44px;padding-top:7px;text-align:center;font-size:12px;line-height:1.35;color:#5b6876}.hm .ej b{display:block;color:#16212c;font-size:13px}
+.ico{width:36px;height:36px;border-radius:10px;background:#d9f0ec;color:#0b5149;font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
+.fin{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}.fin th{background:#16212c;color:#fff;font-size:12px;font-weight:600;text-align:right;padding:11px 16px}.fin th:first-child{text-align:left;border-radius:8px 0 0 8px}.fin th:last-child{border-radius:0 8px 8px 0}.fin td{padding:12px 16px;border-bottom:1px solid #e9edf1}.fin tbody tr:hover{background:#f6f8fa}.fin .tot{font-weight:700;background:#f4f8f7}.fin tfoot td{font-weight:700;border-top:2px solid #16212c;border-bottom:0}
+.din{display:flex;justify-content:space-between;max-width:110px;margin-left:auto}.din i{font-style:normal;color:#5b6876;font-weight:500}.din.cero{color:#8793a0}
+.tres{display:grid;grid-template-columns:repeat(3,1fr);margin-top:20px;padding-top:18px;border-top:1px solid #e9edf1}.tres>div{padding:0 16px;border-left:1px solid #e9edf1;min-width:0}.tres>div:first-child{padding-left:0;border-left:0}.tres>div:last-child{padding-right:0}.lb2{font-size:12px;color:#5b6876}.vl{font-size:30px;font-weight:700;letter-spacing:-.02em;line-height:1.2;margin:3px 0 2px}.vl small{font-size:15px;font-weight:500;color:#5b6876;letter-spacing:0}.nt2{font-size:12px;color:#5b6876;line-height:1.35}.tres .perd .vl,.tres .perd .nt2{color:#9a4b00}
+.bc{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;align-items:end;margin-top:14px}.bc>div{display:flex;flex-direction:column;align-items:center;text-align:center;font-size:13px;min-width:0}.bc i{display:block;width:100%;max-width:54px;border-radius:6px 6px 0 0;margin:5px 0 7px}.bc span{font-weight:600}.bc small{font-size:11px;color:#5b6876;white-space:nowrap}
+.tri{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+@media(max-width:480px){.tres>div{padding:0 9px}.vl{font-size:25px}.lb2,.nt2{font-size:11px}.fin th,.fin td{padding:10px 8px}.fin{font-size:13px}.yr.hm{gap:4px}.hm em{padding:2px 6px;font-size:11px}.hm em small{display:none}.hm .st span{font-size:11px}.bc{gap:5px}.bc>div{font-size:12px}.bc small{font-size:10px;white-space:normal}}
+</style></head><body>
 
 <div id="login" class="login"><div class="card" style="padding:28px;width:100%;max-width:380px;display:flex;flex-direction:column;gap:14px">
 <div style="display:flex;align-items:center;gap:10px"><div style="width:38px;height:38px;border-radius:11px;background:#0f6b62;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:20px">D</div><div><div style="font-size:20px;font-weight:700">Despacios</div><div class="muted" style="font-size:11px;letter-spacing:.08em;text-transform:uppercase">Panel interno</div></div></div>
@@ -151,7 +160,7 @@ input,select{font-family:inherit;font-size:14px}
 <div class="seg" id="vistaOfi"><button class="on" data-m="mes">Mes</button><button data-m="anio">Año</button></div>
 <div id="navMes" style="display:flex;align-items:center;gap:4px"><button type="button" id="mPrev" class="btn btn-sm" aria-label="Mes anterior">‹</button><input id="mes" type="month" class="fld" style="width:auto"><button type="button" id="mNext" class="btn btn-sm" aria-label="Mes siguiente">›</button></div><select id="anio" class="fld hide" style="width:auto"></select></div>
 <div id="ofi" class="grid"></div>
-<div class="muted" style="font-size:12px;line-height:1.6"><b>Cómo se calcula.</b> <b>Dinero vendido</b> = paquetes en el mes en que se compran (a su precio completo) + horas sueltas en el mes en que se reservan; es bruto, con IVA y antes de la comisión de cobro. <b>Horas reservadas</b> = horas agendadas en el mes, ya usadas o por usar. <b>Ocupación</b> = horas reservadas ÷ 280 h por oficina (14 h × 20 días). <b>Por usar</b> = horas agendadas que todavía no pasan. <b>Vencidas</b> = horas de paquete que caducaron sin usarse. <b>Renta</b> = renta fija alternativa de $7,600 ÷ precio promedio por hora usada (110 si aún no hay horas usadas).</div>
+<div class="muted" style="font-size:12px;line-height:1.6"><b>Cómo se calcula.</b> <b>Dinero vendido</b> = paquetes en el mes en que se compran (a su precio completo) + horas sueltas en el mes en que se reservan; es bruto, con IVA y antes de la comisión de cobro. <b>Horas reservadas</b> = horas agendadas en el mes, ya usadas o por usar. <b>Ocupación</b> = horas reservadas ÷ horas abiertas del mes (14 h al día, de 8:00 a 22:00, por los días del mes; los domingos cuentan desde el 19 de octubre de 2026). <b>Paquetes</b> = comprados en el mes, sin cancelados, en la oficina donde se compraron. <b>Horas sueltas</b> = horas sin paquete con fecha de uso en el mes. <b>Vencidas</b> = horas de paquete que caducaron sin usarse. <b>Punto de equilibrio</b> = 68 horas al mes entre las dos oficinas. <b>Cliente activo</b> = reservó horas en el mes; <b>nuevo</b> = es su primer mes. <b>Recompra</b> = clientes con dos o más paquetes no cancelados. <b>Demanda</b> = horas reservadas hasta hoy; el promedio por día divide entre los días abiertos, y una reserva de varias horas cuenta en cada hora que ocupa.</div>
 </section>
 <section id="t4" class="grid hide"><div id="alertas" class="grid"></div></section>
 </main></div>
@@ -415,9 +424,10 @@ function ligarGen() {
 function ligarCopiar() { ligarGen(); document.querySelectorAll('[data-cp]').forEach(b => b.onclick = async () => { try { await navigator.clipboard.writeText(b.dataset.cp); const t = b.textContent; b.textContent = 'Copiado ✓'; setTimeout(() => b.textContent = t, 1400); } catch (e) { prompt('Copia manualmente:', b.dataset.cp); } }); }
 
 // ── Pestaña Oficinas: mes / año ──
-const DISP = 280, RENTA_ALT = 7600, META_OCU = 35;   // h por oficina al mes · renta fija alternativa de 11+12 · meta de ocupación (%)
+const H_EQ = 68, META_H = 196;   // horas al mes entre 11 y 12: punto de equilibrio (Fer, 23 dic 2026) · meta
 const OFS = [11, 12];
-let modoOfi = 'mes', INGA = null;
+let modoOfi = 'mes', INGA = null, CLI = null;
+const MESES_LL = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const MESES_L = ['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 document.querySelectorAll('#vistaOfi button').forEach(bt => bt.onclick = () => {
   modoOfi = bt.dataset.m; document.querySelectorAll('#vistaOfi button').forEach(x => x.classList.toggle('on', x === bt));
@@ -431,60 +441,105 @@ async function cargarIng() {
   if (!$('#anio').options.length) { for (let y = 2026; y <= Math.max(2026, hoyA) + 1; y++) $('#anio').add(new Option(y, y)); $('#anio').value = String(Math.max(2026, hoyA)); }
   const prev = $('#ofi').children.length; if (prev) $('#ofi').style.opacity = '.45'; else $('#ofi').innerHTML = '<div class="muted">Cargando…</div>';
   try {
-    if (modoOfi === 'mes') { const mes = $('#mes').value || (D ? D.hoy.slice(0, 7) : ''); $('#mes').value = mes; ING = await api('ingresos', { mes, incluirPruebas: false }); pintarIngMes(); $('#ofiAct').textContent = 'Actualizado ' + ING.ahora.slice(11); }
-    else { INGA = await api('ingresosAnio', { anio: $('#anio').value, incluirPruebas: false }); pintarIngAnio(); $('#ofiAct').textContent = 'Actualizado ' + INGA.ahora.slice(11); }
+    if (modoOfi === 'mes') { const mes = $('#mes').value || (D ? D.hoy.slice(0, 7) : ''); $('#mes').value = mes; [ING, CLI] = await Promise.all([api('ingresos', { mes, incluirPruebas: false }), cliOfi(mes.slice(0, 4))]); pintarIngMes(); $('#ofiAct').textContent = 'Actualizado ' + ING.ahora.slice(11); }
+    else { [INGA, CLI] = await Promise.all([api('ingresosAnio', { anio: $('#anio').value, incluirPruebas: false }), cliOfi($('#anio').value)]); pintarIngAnio(); $('#ofiAct').textContent = 'Actualizado ' + INGA.ahora.slice(11); }
     $('#ofi').style.opacity = '';
   } catch (e) { $('#ofi').style.opacity = ''; if (!$('#ofi').children.length) $('#ofi').innerHTML = '<div class="err">' + esc(e.message) + '</div>'; else $('#ofiAct').textContent = 'No se pudo actualizar: ' + e.message; }
 }
 // Totales de las oficinas por hora (11 y 12), ignorando cualquier otra que traiga el API
 function sumOfi(lista) {
-  const t = { horas: 0, horasHechas: 0, devengado: 0, programado: 0, vencido: 0, suelta: 0, paquete: 0, ventas: 0, ventasPaquete: 0, ventasSuelta: 0, porUsar: 0, horasVencidas: 0 };
-  lista.filter(o => OFS.includes(o.oficina)).forEach(o => ['horas','horasHechas','devengado','programado','vencido','suelta','paquete','ventas','ventasPaquete','ventasSuelta','porUsar','horasVencidas'].forEach(k => t[k] += o[k] || 0));
+  const t = { disponibles: 0, horas: 0, horasHechas: 0, devengado: 0, programado: 0, vencido: 0, suelta: 0, paquete: 0, ventas: 0, ventasPaquete: 0, ventasSuelta: 0, porUsar: 0, horasVencidas: 0 };
+  lista.filter(o => OFS.includes(o.oficina)).forEach(o => ['disponibles','horas','horasHechas','devengado','programado','vencido','suelta','paquete','ventas','ventasPaquete','ventasSuelta','porUsar','horasVencidas'].forEach(k => t[k] += o[k] || 0));
   t.ingreso = t.ventas; return t;
 }
 const pctO = (h, d) => d ? Math.round(h / d * 1000) / 10 : 0;
-function pxHora(t) { return t.horasHechas > 0 && t.devengado > 0 ? t.devengado / t.horasHechas : 110; }
+// Clientes y canal. Si el API aún no tiene la acción, la pestaña funciona sin esta parte.
+async function cliOfi(anio) { try { return await api('oficinasClientes', { anio, incluirPruebas: false }); } catch (e) { return null; } }
+const plural = (n, s, p) => n + ' ' + (n === 1 ? s : p);
+// Demanda por día y por franja horaria (de uno o varios meses del API): barras con color más intenso = más demanda
+const DIAS_C = ['Lun','Mar','Mié','Jue','Vie','Sáb','Dom'], DIAS_L = ['lunes','martes','miércoles','jueves','viernes','sábado','domingo'], HORA_0 = 8;
+const lista = l => l.length > 1 ? l.slice(0, -1).join(', ') + ' y ' + l[l.length - 1] : l[0];
+const CALOR = [[207,232,227],[74,163,150],[11,81,73]]; // claro → intenso
+function calor(x) { const i = x < .5 ? 0 : 1, t = x * 2 - i; return 'rgb(' + CALOR[i].map((c, k) => Math.round(c + (CALOR[i + 1][k] - c) * t)).join(',') + ')'; }
+function barrasCalor(titulo, nota, datos) { // datos: [{ et, v, txt, sub, tip }]
+  const max = Math.max(...datos.map(d => d.v));
+  return `<div class="card kk" style="min-width:0"><div style="font-weight:600;font-size:15px">${titulo}</div><div class="nt" style="margin-top:2px">${nota}</div>
+  <div class="bc">${datos.map(d => { const x = max ? d.v / max : 0; return `<div title="${d.tip}"><b class="num">${d.txt}</b><i style="height:${d.v ? Math.max(6, x * 130) : 3}px;background:${d.v ? calor(x) : '#e3e7ec'}"></i><span>${d.et}</span><small>${d.sub}</small></div>`; }).join('')}</div>
+  <div class="nt" style="display:flex;gap:8px;align-items:center;margin-top:12px">Menos demanda <i style="width:110px;height:10px;border-radius:99px;background:linear-gradient(90deg,${[0, .5, 1].map(calor).join(',')})"></i> Más demanda</div></div>`;
+}
+function demanda(meses) {
+  const ms = CLI ? CLI.meses.filter(m => meses.includes(m.mes) && m.mapa && m.mapa.some(f => f.some(v => v))) : [];
+  const tit = '<div class="sec">DEMANDA</div>';
+  if (!ms.length) return CLI && CLI.meses[0].mapa ? tit + '<div class="card kk muted">Sin reservas todavía en este periodo.</div>' : '';
+  const suma = l => l.reduce((s, v) => s + v, 0), cap = s => s[0].toUpperCase() + s.slice(1);
+  const dias = DIAS_C.map((_, d) => suma(ms.map(m => m.dias[d]))), pd = DIAS_C.map((_, d) => suma(ms.map(m => suma(m.mapa.map(f => f[d])))));
+  const ph = ms[0].mapa.map((_, h) => suma(ms.map(m => suma(m.mapa[h])))), tot = suma(ph);
+  const prom = pd.map((v, d) => dias[d] ? v / dias[d] : 0), fr = [0, 2, 4, 6, 8, 10, 12].map(h => ({ et: (h + HORA_0) + '–' + (h + HORA_0 + 2), v: ph[h] + ph[h + 1] }));
+  const mD = Math.max(...prom), mF = Math.max(...fr.map(f => f.v));
+  return tit + `<div class="g2">${barrasCalor('Días más demandados', `Más fuerte: <b>${lista(DIAS_L.filter((_, d) => prom[d] === mD))}</b> · promedio de horas por día`,
+    DIAS_C.map((et, d) => ({ et, v: prom[d], txt: prom[d].toFixed(1) + ' h', sub: pd[d] + ' h en total', tip: `${cap(DIAS_L[d])}: ${pd[d]} h en ${dias[d]} días` })))}
+  ${barrasCalor('Franja horaria más demandada', `Más fuerte: <b>${lista(fr.filter(f => f.v === mF).map(f => f.et.replace('–', ' a ') + ' h'))}</b> · horas reservadas`,
+    fr.map(f => ({ et: f.et, v: f.v, txt: f.v + ' h', sub: Math.round(f.v / tot * 100) + '%', tip: `${f.et} h: ${f.v} de ${tot} h` })))}</div>`;
+}
+function tarjetasCliMes(mes) {
+  const c = CLI && CLI.meses.find(x => x.mes === mes); if (!c) return '';
+  const ht = c.top.reduce((s, x) => s + x.horas, 0), pct = c.horas ? Math.round(ht / c.horas * 100) : 0;
+  return `<div class="sec">CLIENTES DEL MES</div><div class="tri">
+  <div class="card kk"><div class="lb">Clientes activos</div><div class="bg num">${c.activos}</div><div class="split"><span style="width:${c.activos ? c.nuevos / c.activos * 100 : 0}%;background:#c9a227"></span><span style="width:${c.activos ? c.regresan / c.activos * 100 : 0}%;background:#0f6b62"></span></div><div class="nt"><b style="color:#c9a227">■</b> ${plural(c.nuevos, 'nuevo', 'nuevos')} &nbsp; <b style="color:#0f6b62">■</b> ${plural(c.regresan, 'regresa', 'regresan')}</div></div>
+  <div class="card kk"><div class="lb">Concentración · los 2 clientes con más horas</div><div class="bg num">${pct}% <span class="de">de las horas</span></div>${c.top.map(x => `<div style="display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:14px"><span>${esc(x.nombre)}</span><b class="num">${x.horas} h</b></div>`).join('')}</div></div>`;
+}
+function tarjetasCliAnio() {
+  if (!CLI) return '';
+  const r = CLI.recompra, max = Math.max(1, ...CLI.canales.map(c => c.clientes));
+  const filas = CLI.meses.filter(c => c.activos).map(c => `<tr><td><b>${MESES_L[+c.mes.slice(5) - 1]}</b></td><td>${Math.round(c.horas / H_EQ * 100)}%</td><td>${c.activos}</td><td>${c.nuevos}</td><td>${c.regresan}</td></tr>`).join('');
+  return `<div class="sec">CLIENTES</div><div class="g2">
+  <div class="card kk" style="min-width:0"><div style="font-weight:600;font-size:15px;margin-bottom:6px">Equilibrio y clientes por mes</div><div style="overflow-x:auto"><table class="tb2" style="min-width:0"><thead><tr><th>MES</th><th>AVANCE</th><th>ACTIVOS</th><th>NUEVOS</th><th>VUELVEN</th></tr></thead><tbody>${filas || '<tr><td colspan="5" class="muted">Sin clientes en el año</td></tr>'}</tbody></table></div></div>
+  <div class="card kk" style="min-width:0"><div style="font-weight:600;font-size:15px">De dónde llegan · desde el inicio</div>${CLI.canales.map(c => `<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;gap:12px;font-size:14px;margin-bottom:5px"><b>${esc(c.canal)}</b><span class="num">${plural(c.clientes, 'cliente', 'clientes')} · ${c.conPaquete} con paquete</span></div><div class="bar" style="height:10px;width:${c.clientes / max * 100}%"><span style="width:${c.conPaquete / c.clientes * 100}%;background:#0f6b62"></span></div></div>`).join('')}
+  <div class="nt" style="margin-top:16px"><b>Recompra:</b> ${r.repiten} de ${r.compradores} compradores de paquete volvieron a comprar.</div></div></div>`;
+}
 function kpiOfi(t, disp, meses) {
-  const px = pxHora(t), hEq = Math.ceil(RENTA_ALT * meses / px), hMeta = Math.round(disp * META_OCU / 100), falta = hEq - t.horas;
+  const hEq = H_EQ * meses, falta = hEq - t.horas;
   const tot = t.ventas || 0, p11 = tot ? (t.v11 || 0) / tot * 100 : 50;
   return `<div class="row3">
   <div class="card kk"><div class="lb">Dinero vendido</div><div class="bg num">${money(t.ventas)}</div><div class="split"><span style="width:${p11}%;background:#4aa396"></span><span style="width:${100 - p11}%;background:#8c76c4"></span></div><div class="nt"><b style="color:#0f6b62">■</b> Oficina 11 ${money(t.v11 || 0)} &nbsp; <b style="color:#5b3fa0">■</b> Oficina 12 ${money(t.v12 || 0)}</div></div>
   <div class="card kk"><div class="lb">Horas reservadas</div><div class="bg num">${t.horas} <span class="de">de ${disp}</span></div><div class="nt">${pctO(t.horas, disp)}% del mes ocupado</div></div>
-  <div class="card kk" style="display:flex;gap:16px;align-items:center"><div class="th"><i style="height:${Math.min(100, t.horas / hEq * 100)}%"></i></div><div><div class="lb">Para cubrir la renta (${money(RENTA_ALT * meses)})</div><div style="font-size:19px;font-weight:600">${t.horas} de ${hEq} horas</div><div class="nt">${falta > 0 ? 'faltan ' + falta + ' horas' : 'renta cubierta ✓'} · meta del mes: ${hMeta} h</div></div></div></div>`;
+  <div class="card kk" style="display:flex;gap:16px;align-items:center"><div class="th"><i style="height:${Math.min(100, t.horas / hEq * 100)}%"></i></div><div><div class="lb">Punto de equilibrio</div><div style="font-size:19px;font-weight:600">${t.horas} de ${hEq} horas</div><div class="nt">${falta > 0 ? Math.round(t.horas / hEq * 100) + '% · faltan ' + falta + ' horas' : 'equilibrio cubierto ✓'} · meta del mes: ${META_H * meses} h</div></div></div></div>`;
 }
 function tarjetaOfi(o) {
-  const c = OFI[o.oficina], ocu = pctO(o.horas, DISP);
-  return `<div class="card" style="padding:20px 22px;border-top:4px solid ${c.borde}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><span class="chip ${c.chip}" style="font-size:13px;padding:3px 14px">Oficina ${o.oficina}</span><div style="text-align:right"><div class="num" style="font-size:28px;font-weight:700;line-height:1.1">${money(o.ventas)}</div><div class="muted" style="font-size:12px">dinero vendido</div></div></div>
-  <div style="margin:16px 0 6px;display:flex;justify-content:space-between;font-size:14px"><span>Horas reservadas</span><b class="num">${o.horas} de ${DISP}</b></div><div class="bar" style="height:10px"><span style="width:${Math.max(Math.min(100, ocu), o.horas ? 1 : 0)}%;background:${c.borde}"></span></div>
-  <div style="display:flex;gap:8px;margin-top:16px"><div class="stat"><div class="n num" style="font-size:20px">${o.paquete} h</div><div class="l">PAQUETE</div></div><div class="stat"><div class="n num" style="font-size:20px">${o.suelta} h</div><div class="l">HORA SUELTA</div></div><div class="stat"><div class="n num" style="font-size:20px">${o.porUsar || 0} h</div><div class="l">POR USAR</div></div><div class="stat"><div class="n num" style="font-size:20px">${o.horasVencidas || 0} h</div><div class="l">VENCIDAS</div></div></div></div>`;
+  const c = OFI[o.oficina], ocu = pctO(o.horas, o.disponibles), pq = o.paquetes, nPq = pq ? Object.values(pq).reduce((s, n) => s + n, 0) : null;
+  const orden = ['Básico', 'Plus', 'Business'], det = pq ? Object.keys(pq).sort((a, b) => orden.indexOf(a) - orden.indexOf(b)).map(n => `<span style="white-space:nowrap">${pq[n]} ${esc(n)}</span>`).join(' · ') : '';
+  const dato = (n, u, l, s, cl) => `<div class="${cl || ''}"><div class="lb2">${l}</div><div class="vl num">${n}${u ? `<small> ${u}</small>` : ''}</div><div class="nt2">${s}</div></div>`;
+  return `<div class="card" style="padding:22px 24px;border-top:4px solid ${c.borde}"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><span class="chip ${c.chip}" style="font-size:13px;padding:3px 14px">Oficina ${o.oficina}</span><div style="text-align:right"><div class="num" style="font-size:28px;font-weight:700;line-height:1.1">${money(o.ventas)}</div><div class="muted" style="font-size:12px">dinero vendido</div></div></div>
+  <div style="margin:16px 0 7px;display:flex;justify-content:space-between;font-size:14px"><span><b class="num">${o.horas} h</b> <span class="muted">reservadas de ${o.disponibles}</span></span><b class="num">${ocu}%</b></div><div class="bar" style="height:8px"><span style="width:${Math.max(Math.min(100, ocu), o.horas ? 1 : 0)}%;background:${c.borde}"></span></div>
+  <div class="tres">${dato(nPq === null ? '–' : nPq, '', 'Paquetes', det || 'ninguno este mes')}${dato(o.suelta, 'h', 'Horas sueltas', o.horas ? Math.round(o.suelta / o.horas * 100) + '% de las reservadas' : 'sin reservas')}${dato(o.horasVencidas || 0, 'h', 'Horas vencidas', o.horasVencidas ? 'de paquete, sin usar' : 'nada perdido', o.horasVencidas ? 'perd' : '')}</div></div>`;
 }
 function pintarIngMes() {
   const of = ING.oficinas.filter(o => OFS.includes(o.oficina)), t = sumOfi(of);
   t.v11 = (of.find(o => o.oficina === 11) || {}).ventas || 0; t.v12 = (of.find(o => o.oficina === 12) || {}).ventas || 0;
-  $('#ofi').innerHTML = kpiOfi(t, DISP * OFS.length, 1) + '<div class="sec">POR OFICINA</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">' + of.map(tarjetaOfi).join('') + '</div>';
+  $('#ofi').innerHTML = kpiOfi(t, t.disponibles, 1) + '<div class="sec">POR OFICINA</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px">' + of.map(tarjetaOfi).join('') + '</div>' + demanda([ING.mes]) + tarjetasCliMes(ING.mes);
 }
 function pintarIngAnio() {
   const meses = INGA.meses.map((m, i) => ({ i, of: m.oficinas.filter(o => OFS.includes(o.oficina)) })).map(x => ({ i: x.i, of: x.of, t: sumOfi(x.of) }));
   const act = meses.filter(x => x.t.horas > 0 || x.t.ventas > 0 || x.t.horasVencidas > 0), tot = sumOfi(meses.flatMap(x => x.of));
-  const nAct = meses.filter(x => x.t.horas > 0).length || 1, hEq = Math.ceil(RENTA_ALT / pxHora(tot));
+  const conH = meses.filter(x => x.t.horas > 0), nAct = conH.length || 1, dispAct = conH.reduce((s, x) => s + x.t.disponibles, 0), hEq = H_EQ;
   const s11 = sumOfi(meses.flatMap(x => x.of.filter(o => o.oficina === 11))), s12 = sumOfi(meses.flatMap(x => x.of.filter(o => o.oficina === 12)));
   const hOf = (x, n) => ((x.of.find(o => o.oficina === n) || {}).horas || 0);
-  const maxH = Math.max(hEq * 1.2, ...meses.map(x => x.t.horas)), AH = 156, sc = AH / maxH;
-  const cols = meses.map((x, k) => { const a = hOf(x, 11), b = hOf(x, 12); return `<div><div class="st" style="height:${(a + b) * sc}px"><span style="background:#4aa396;height:${a * sc}px"></span><span style="background:#8c76c4;height:${b * sc}px"></span></div><span style="margin-top:4px;font-weight:600;color:#16212c">${a + b ? (a + b) + ' h' : '&nbsp;'}</span><span>${MESES_L[k]}</span></div>`; }).join('');
-  const fila = x => `<tr><td><b>${MESES_L[x.i]}</b></td><td>${hOf(x, 11)} h${hOf(x, 11) ? ' · ' + Math.round(pctO(hOf(x, 11), DISP)) + '%' : ''}</td><td>${hOf(x, 12)} h${hOf(x, 12) ? ' · ' + Math.round(pctO(hOf(x, 12), DISP)) + '%' : ''}</td><td><b>${pctO(x.t.horas, DISP * 2)}%</b></td><td>${money((x.of.find(o => o.oficina === 11) || {}).ventas || 0)}</td><td>${money((x.of.find(o => o.oficina === 12) || {}).ventas || 0)}</td><td><b>${money(x.t.ventas)}</b></td></tr>`;
-  const sin = txt => `<tr><td colspan="7" class="muted" style="height:38px">${txt}</td></tr>`;
-  const primero = act.length ? act[0].i : 12, ultimo = act.length ? act[act.length - 1].i : -1;
-  let filas = ''; if (primero > 0) filas += sin(MESES_L[0] + (primero > 1 ? ' – ' + MESES_L[primero - 1] : '') + ': sin operación');
-  act.forEach(x => filas += fila(x)); if (ultimo < 11 && act.length) filas += sin(MESES_L[ultimo + 1] + (ultimo < 10 ? ' – ' + MESES_L[11] : '') + ': aún no ocurren');
-  const totFila = `<tr class="tt"><td>Año</td><td>${s11.horas} h</td><td>${s12.horas} h</td><td>${pctO(tot.horas, DISP * 2 * nAct)}%</td><td>${money(s11.ventas)}</td><td>${money(s12.ventas)}</td><td>${money(tot.ventas)}</td></tr>`;
+  const primero = act.length ? act[0].i : 0, vis = meses.slice(primero), pocos = vis.length <= 6; // desde el primer mes con operación
+  const maxH = Math.max(hEq * 1.2, ...meses.map(x => x.t.horas * 1.15)), AH = 210, sc = AH / maxH;
+  const seg = (h, color) => h ? `<span style="background:${color};height:${h * sc}px">${h * sc >= 16 ? h + (pocos ? ' h' : '') : ''}</span>` : '';
+  const cols = vis.map(x => { const a = hOf(x, 11), b = hOf(x, 12), n = MESES_L[x.i], o = pctO(x.t.horas, x.t.disponibles); return `<div title="${n}: oficina 11, ${a} h; oficina 12, ${b} h; ocupación ${o}%">${a + b ? `<em>${o}%${pocos ? '<small> ocupado</small>' : ''}</em>` : ''}<div class="st">${seg(a, '#2f7f74')}${seg(b, '#7a63b5')}</div><div class="ej"><b>${n}</b><span>${a + b ? (a + b) + ' h' : '–'}</span></div></div>`; }).join('');
+  const din = v => v ? `<span class="din"><i>$</i>${Math.round(v).toLocaleString('es-MX')}</span>` : '<span class="din cero"><i>$</i>–</span>';
+  const vOf = (x, n) => (x.of.find(o => o.oficina === n) || {}).ventas || 0;
+  const filas = act.map(x => `<tr><td>${MESES_LL[x.i]}</td><td>${din(vOf(x, 11))}</td><td>${din(vOf(x, 12))}</td><td class="tot">${din(x.t.ventas)}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">Sin ventas en el año</td></tr>';
+  const totFila = `<tr><td>Total ${esc(INGA.anio)}</td><td>${din(s11.ventas)}</td><td>${din(s12.ventas)}</td><td class="tot">${din(tot.ventas)}</td></tr>`;
   $('#ofi').innerHTML = `<div class="row3">
     <div class="card kk"><div class="lb">Dinero vendido en el año</div><div class="bg num">${money(tot.ventas)}</div><div class="nt">Paquetes ${money(tot.ventasPaquete)} · Horas sueltas ${money(tot.ventasSuelta)}</div></div>
     <div class="card kk"><div class="lb">Horas reservadas en el año</div><div class="bg num">${tot.horas} h</div><div class="nt">${s11.horas} h Oficina 11 · ${s12.horas} h Oficina 12</div></div>
-    <div class="card kk"><div class="lb">Ocupación promedio</div><div class="bg num" style="color:#0b5149">${pctO(tot.horas, DISP * 2 * nAct)}%</div><div class="nt">promedio de ${nAct} mes${nAct > 1 ? 'es' : ''} con horas reservadas</div></div></div>
-  <div class="card kk"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;font-weight:600;font-size:15px">Horas reservadas por mes · ${esc(INGA.anio)}</div><span class="nt"><b style="color:#4aa396">■</b> Oficina 11 &nbsp; <b style="color:#8c76c4">■</b> Oficina 12</span></div>
-    <div class="yr"><div class="eq" style="bottom:${hEq * sc + 34}px"><span class="eqt">Renta cubierta · ${hEq} h</span></div>${cols}</div></div>
-  <div class="card kk"><div style="font-weight:600;font-size:15px;margin-bottom:6px">Resumen del año</div><div style="overflow-x:auto"><table class="tb2"><thead><tr><th>MES</th><th>OF. 11 · HORAS</th><th>OF. 12 · HORAS</th><th>OCUPACIÓN</th><th>DINERO OF. 11</th><th>DINERO OF. 12</th><th>DINERO TOTAL</th></tr></thead><tbody>${filas}${totFila}</tbody></table></div></div>
-  <div class="muted" style="font-size:12px">La ocupación promedio solo cuenta los meses con horas reservadas.</div>`;
+    <div class="card kk"><div class="lb">Ocupación promedio</div><div class="bg num" style="color:#0b5149">${pctO(tot.horas, dispAct)}%</div><div class="nt">promedio de ${nAct} mes${nAct > 1 ? 'es' : ''} con horas reservadas</div></div></div>
+  <div class="card kk"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><div style="flex:1;min-width:200px;font-weight:600;font-size:15px">Horas reservadas y ocupación por mes · ${esc(INGA.anio)}</div><span class="nt"><b style="color:#2f7f74">■</b> Oficina 11 &nbsp; <b style="color:#7a63b5">■</b> Oficina 12 &nbsp; <b class="pil">%</b> Ocupación</span></div>
+    <div class="yr hm" style="grid-template-columns:repeat(${vis.length},1fr)"><div class="eq" style="bottom:${hEq * sc + 44}px"><span class="eqt">Equilibrio · ${hEq} h</span></div>${cols}</div></div>
+  <div class="card kk"><div style="display:flex;align-items:center;gap:12px;margin-bottom:14px"><span class="ico">$</span><div><div style="font-weight:600;font-size:15px">Dinero vendido por mes</div><div class="muted" style="font-size:12px">Pesos mexicanos, IVA incluido</div></div></div>
+    <div style="overflow-x:auto"><table class="fin"><thead><tr><th>Mes</th><th>Oficina 11</th><th>Oficina 12</th><th>Total</th></tr></thead><tbody>${filas}</tbody><tfoot>${totFila}</tfoot></table></div></div>` + (CLI ? demanda(CLI.meses.map(m => m.mes)) : '') + tarjetasCliAnio();
 }
 
 
